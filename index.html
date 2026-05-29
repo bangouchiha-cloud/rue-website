@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rue — Follow Your Instructor</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --forest: #1C2B1C;
+    --forest-light: #2A3D2A;
+    --bone: #F5F0E8;
+    --bone-dark: #EDE7DC;
+    --sage: #6B7F6B;
+    --muted: #9A9A8A;
+    --white: #FFFFFF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bone);
+    color: var(--forest);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 48px;
+    background: rgba(245, 240, 232, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid rgba(28,43,28,0.1);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--forest);
+    letter-spacing: -0.5px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--forest); }
+
+  .nav-cta {
+    background: var(--forest) !important;
+    color: var(--bone) !important;
+    padding: 10px 22px !important;
+    border-radius: 100px !important;
+    font-weight: 500 !important;
+    font-size: 14px !important;
+    transition: opacity 0.2s !important;
+  }
+
+  .nav-cta:hover { opacity: 0.85 !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    background: rgba(28,43,28,0.04);
+    pointer-events: none;
+  }
+
+  .hero-bg-2 {
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: rgba(107,127,107,0.06);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    max-width: 580px;
+    z-index: 1;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(28,43,28,0.08);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--forest);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+
+  .hero-eyebrow-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--sage);
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 6vw, 80px);
+    line-height: 1.05;
+    color: var(--forest);
+    letter-spacing: -2px;
+    margin-bottom: 24px;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--sage);
+  }
+
+  .hero-subtitle {
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 440px;
+    margin-bottom: 48px;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--forest);
+    color: var(--bone);
+    padding: 16px 32px;
+    border-radius: 100px;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+
+  .btn-primary:hover { transform: translateY(-2px); opacity: 0.9; }
+
+  .btn-primary svg { width: 18px; height: 18px; fill: currentColor; }
+
+  .btn-secondary {
+    font-size: 15px;
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 1px solid var(--muted);
+    padding-bottom: 2px;
+    transition: color 0.2s;
+  }
+
+  .btn-secondary:hover { color: var(--forest); border-color: var(--forest); }
+
+  .hero-right {
+    position: absolute;
+    right: 48px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    animation: fadeUp 1s 0.2s ease both;
+  }
+
+  /* PHONE MOCKUP */
+  .phone-mockup {
+    width: 220px;
+    height: 440px;
+    background: var(--forest);
+    border-radius: 36px;
+    padding: 16px;
+    box-shadow: 0 40px 80px rgba(28,43,28,0.2), 0 0 0 1px rgba(28,43,28,0.1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .phone-mockup-2 {
+    width: 200px;
+    height: 400px;
+    margin-top: 40px;
+    opacity: 0.6;
+  }
+
+  .phone-inner {
+    background: var(--bone);
+    border-radius: 24px;
+    height: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .phone-header {
+    background: var(--forest);
+    padding: 20px 16px 16px;
+    color: var(--bone);
+  }
+
+  .phone-greeting {
+    font-size: 9px;
+    opacity: 0.5;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .phone-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--bone);
+    margin-bottom: 12px;
+  }
+
+  .phone-pills {
+    display: flex;
+    gap: 6px;
+  }
+
+  .phone-pill {
+    background: rgba(255,255,255,0.1);
+    border-radius: 100px;
+    padding: 3px 10px;
+    font-size: 8px;
+    color: rgba(255,255,255,0.7);
+  }
+
+  .phone-body {
+    padding: 12px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .phone-card {
+    background: white;
+    border-radius: 12px;
+    padding: 10px;
+    border: 0.5px solid #E8E2D8;
+  }
+
+  .phone-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    color: var(--forest);
+    margin-bottom: 2px;
+  }
+
+  .phone-card-sub {
+    font-size: 9px;
+    color: var(--muted);
+  }
+
+  .phone-section-label {
+    font-size: 8px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 500;
+  }
+
+  .phone-instructor-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .phone-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--forest);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: var(--bone);
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+
+  .phone-instructor-name {
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--forest);
+  }
+
+  .phone-instructor-sub {
+    font-size: 8px;
+    color: var(--muted);
+  }
+
+  /* STATS */
+  .stats {
+    background: var(--forest);
+    padding: 60px 48px;
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+    flex-wrap: wrap;
+  }
+
+  .stat-item { text-align: center; }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    color: var(--bone);
+    letter-spacing: -2px;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: rgba(245,240,232,0.5);
+    font-weight: 300;
+    letter-spacing: 0.5px;
+  }
+
+  /* HOW IT WORKS */
+  .section {
+    padding: 100px 48px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--sage);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 4vw, 52px);
+    color: var(--forest);
+    letter-spacing: -1.5px;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .section-subtitle {
+    font-size: 17px;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 60px;
+  }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .step-card {
+    background: white;
+    border-radius: 24px;
+    padding: 32px;
+    border: 0.5px solid rgba(28,43,28,0.08);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+  }
+
+  .step-card:hover { transform: translateY(-4px); }
+
+  .step-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    color: rgba(28,43,28,0.06);
+    line-height: 1;
+    position: absolute;
+    top: 16px;
+    right: 24px;
+    font-weight: 400;
+  }
+
+  .step-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--forest);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+
+  .step-icon svg {
+    width: 22px;
+    height: 22px;
+    fill: var(--bone);
+  }
+
+  .step-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--forest);
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+  }
+
+  .step-desc {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* FEATURES */
+  .features-section {
+    background: var(--forest);
+    padding: 100px 48px;
+  }
+
+  .features-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .features-section .section-eyebrow { color: rgba(245,240,232,0.4); }
+  .features-section .section-title { color: var(--bone); }
+  .features-section .section-subtitle { color: rgba(245,240,232,0.5); }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .feature-item {
+    background: rgba(255,255,255,0.04);
+    padding: 40px;
+    border: 0.5px solid rgba(255,255,255,0.06);
+    transition: background 0.3s;
+  }
+
+  .feature-item:hover { background: rgba(255,255,255,0.07); }
+
+  .feature-icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .feature-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--bone);
+    margin-bottom: 10px;
+    letter-spacing: -0.3px;
+  }
+
+  .feature-desc {
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(245,240,232,0.5);
+    line-height: 1.7;
+  }
+
+  /* FOR SECTION */
+  .for-section {
+    padding: 100px 48px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .for-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 60px;
+  }
+
+  .for-card {
+    border-radius: 24px;
+    padding: 40px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .for-card-student { background: var(--forest); }
+  .for-card-instructor { background: var(--bone-dark); border: 1px solid rgba(28,43,28,0.1); }
+  .for-card-studio { background: var(--sage); }
+
+  .for-card-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    opacity: 0.5;
+  }
+
+  .for-card-student .for-card-label { color: var(--bone); }
+  .for-card-instructor .for-card-label { color: var(--forest); }
+  .for-card-studio .for-card-label { color: white; }
+
+  .for-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    letter-spacing: -0.5px;
+    margin-bottom: 16px;
+    line-height: 1.15;
+  }
+
+  .for-card-student .for-card-title { color: var(--bone); }
+  .for-card-instructor .for-card-title { color: var(--forest); }
+  .for-card-studio .for-card-title { color: white; }
+
+  .for-card-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .for-card-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  .for-card-student .for-card-list li { color: rgba(245,240,232,0.7); }
+  .for-card-instructor .for-card-list li { color: var(--muted); }
+  .for-card-studio .for-card-list li { color: rgba(255,255,255,0.7); }
+
+  .check {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+  }
+
+  .for-card-student .check { background: rgba(245,240,232,0.15); }
+  .for-card-instructor .check { background: rgba(28,43,28,0.08); }
+  .for-card-studio .check { background: rgba(255,255,255,0.15); }
+
+  .check::after {
+    content: '✓';
+    font-size: 9px;
+    font-weight: 600;
+  }
+
+  .for-card-student .check::after { color: var(--bone); }
+  .for-card-instructor .check::after { color: var(--forest); }
+  .for-card-studio .check::after { color: white; }
+
+  /* CTA */
+  .cta-section {
+    padding: 100px 48px;
+    text-align: center;
+    background: var(--bone-dark);
+  }
+
+  .cta-section .section-title { margin: 0 auto 16px; }
+  .cta-section .section-subtitle { margin: 0 auto 48px; }
+
+  .cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--forest);
+    padding: 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: gap;
+    gap: 24px;
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--bone);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .footer-links a {
+    font-size: 13px;
+    color: rgba(245,240,232,0.4);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--bone); }
+
+  .footer-copy {
+    font-size: 12px;
+    color: rgba(245,240,232,0.3);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 24px 60px; flex-direction: column; min-height: auto; }
+    .hero-right { position: static; transform: none; margin-top: 48px; justify-content: center; }
+    .phone-mockup-2 { display: none; }
+    .steps-grid { grid-template-columns: 1fr; }
+    .features-grid { grid-template-columns: 1fr; }
+    .for-grid { grid-template-columns: 1fr; }
+    .stats { gap: 40px; padding: 48px 24px; }
+    .section { padding: 60px 24px; }
+    .features-section { padding: 60px 24px; }
+    .for-section { padding: 60px 24px; }
+    .cta-section { padding: 60px 24px; }
+    footer { padding: 32px 24px; flex-direction: column; text-align: center; }
+    .hero-right { flex-direction: column; }
+    .phone-mockup { width: 180px; height: 360px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">rue</div>
+  <ul class="nav-links">
+    <li><a href="#how-it-works">how it works</a></li>
+    <li><a href="#features">features</a></li>
+    <li><a href="#for-you">who it's for</a></li>
+    <li><a href="https://apps.apple.com" class="nav-cta">download</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-bg-2"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span class="hero-eyebrow-dot"></span>
+      now available on iOS
+    </div>
+    <h1 class="hero-title">
+      Follow your<br>
+      <em>instructor,</em><br>
+      not the gym.
+    </h1>
+    <p class="hero-subtitle">
+      Rue connects students with the fitness instructors they love. See their schedule, get their updates, and never miss a class — wherever they teach.
+    </p>
+    <div class="hero-actions">
+      <a href="https://apps.apple.com" class="btn-primary">
+        <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        download on App Store
+      </a>
+      <a href="#how-it-works" class="btn-secondary">see how it works</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="phone-mockup">
+      <div class="phone-inner">
+        <div class="phone-header">
+          <div class="phone-greeting">good morning</div>
+          <div class="phone-name">sarah</div>
+          <div class="phone-pills">
+            <div class="phone-pill">7 upcoming</div>
+            <div class="phone-pill">3 instructors</div>
+          </div>
+        </div>
+        <div class="phone-body">
+          <div class="phone-section-label">your instructors</div>
+          <div class="phone-instructor-row">
+            <div class="phone-avatar">B</div>
+            <div>
+              <div class="phone-instructor-name">Brandon A</div>
+              <div class="phone-instructor-sub">yoga · pilates · barre</div>
+            </div>
+          </div>
+          <div class="phone-instructor-row">
+            <div class="phone-avatar" style="background:#6B7F6B;">M</div>
+            <div>
+              <div class="phone-instructor-name">Maya Chen</div>
+              <div class="phone-instructor-sub">sculpt · hiit</div>
+            </div>
+          </div>
+          <div class="phone-section-label" style="margin-top:4px;">next class</div>
+          <div class="phone-card">
+            <div class="phone-card-title">Morning Flow Yoga</div>
+            <div class="phone-card-sub">Brandon A · Sozura Studio · 4:00 PM</div>
+          </div>
+          <div class="phone-card" style="background:#1C2B1C; border-color:#1C2B1C;">
+            <div class="phone-card-title" style="color:#F5F0E8;">Power Pilates</div>
+            <div class="phone-card-sub" style="color:rgba(245,240,232,0.5);">Maya Chen · tomorrow · 9:00 AM</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="phone-mockup phone-mockup-2">
+      <div class="phone-inner">
+        <div class="phone-header">
+          <div class="phone-greeting">explore</div>
+          <div class="phone-name" style="font-size:16px;">studios near you</div>
+        </div>
+        <div class="phone-body">
+          <div class="phone-section-label">nearby</div>
+          <div class="phone-card">
+            <div class="phone-card-title">Sozura Studio</div>
+            <div class="phone-card-sub">Pembroke Pines · 0.3 mi</div>
+          </div>
+          <div class="phone-card">
+            <div class="phone-card-title">Bloom Pilates</div>
+            <div class="phone-card-sub">Miramar · 1.2 mi</div>
+          </div>
+          <div class="phone-card">
+            <div class="phone-card-title">Club Pilates</div>
+            <div class="phone-card-sub">Weston · 2.4 mi</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-item">
+    <div class="stat-number">3</div>
+    <div class="stat-label">user types supported</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">∞</div>
+    <div class="stat-label">instructors to follow</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">0</div>
+    <div class="stat-label">missed classes</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">1</div>
+    <div class="stat-label">app for it all</div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how-it-works">
+  <div class="section-eyebrow">how it works</div>
+  <h2 class="section-title">Simple by design.<br>Powerful in practice.</h2>
+  <p class="section-subtitle">Three steps to never miss a class from the instructors you love.</p>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-number">01</div>
+      <div class="step-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+      </div>
+      <div class="step-title">Find your instructor</div>
+      <p class="step-desc">Search for the yoga teachers, pilates instructors, or barre coaches you already know and love. Follow them in seconds.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-number">02</div>
+      <div class="step-icon">
+        <svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></svg>
+      </div>
+      <div class="step-title">See their schedule</div>
+      <p class="step-desc">Every class your instructors teach — at every studio — in one clean feed. Filter by day. See exactly when and where they're teaching.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-number">03</div>
+      <div class="step-icon">
+        <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
+      </div>
+      <div class="step-title">Get their updates</div>
+      <p class="step-desc">Announcements, class posts, coverage alerts, and cancellations — straight from your instructors. Message them directly too.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section" id="features">
+  <div class="features-inner">
+    <div class="section-eyebrow">features</div>
+    <h2 class="section-title" style="color:var(--bone);">Everything you need.<br>Nothing you don't.</h2>
+    <p class="section-subtitle" style="color:rgba(245,240,232,0.5);">Built for the real way boutique fitness works — where relationships matter more than memberships.</p>
+    <div class="features-grid">
+      <div class="feature-item">
+        <span class="feature-icon">🗓</span>
+        <div class="feature-title">Unified schedule</div>
+        <p class="feature-desc">See all classes from all your followed instructors in one chronological feed. Never cross-check multiple apps again.</p>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">📍</span>
+        <div class="feature-title">Studio discovery</div>
+        <p class="feature-desc">Explore yoga, pilates, and barre studios near you on an interactive map. Find new places to practice.</p>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">🔔</span>
+        <div class="feature-title">Real-time updates</div>
+        <p class="feature-desc">Instructors can post announcements, cancellations, and sub coverage alerts directly to their followers.</p>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">💬</span>
+        <div class="feature-title">Direct messaging</div>
+        <p class="feature-desc">Message your instructors directly. Ask about class details, book follow-up sessions, or just say hi.</p>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">🏅</span>
+        <div class="feature-title">Verified profiles</div>
+        <p class="feature-desc">Instructors can add certifications and credentials. Students know exactly who they're learning from.</p>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">🗺</span>
+        <div class="feature-title">Directions built in</div>
+        <p class="feature-desc">Get directions to any studio directly from the class detail screen. Never show up at the wrong location.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO IT'S FOR -->
+<section class="for-section" id="for-you">
+  <div class="section-eyebrow">who it's for</div>
+  <h2 class="section-title">Built for everyone<br>in the studio.</h2>
+  <div class="for-grid">
+    <div class="for-card for-card-student">
+      <div class="for-card-label">for students</div>
+      <h3 class="for-card-title">Your instructor, wherever they go</h3>
+      <ul class="for-card-list">
+        <li><span class="check"></span>Follow favorite instructors</li>
+        <li><span class="check"></span>See their full teaching schedule</li>
+        <li><span class="check"></span>Get cancellation & sub alerts</li>
+        <li><span class="check"></span>Discover studios on the map</li>
+        <li><span class="check"></span>Message instructors directly</li>
+      </ul>
+    </div>
+    <div class="for-card for-card-instructor">
+      <div class="for-card-label">for instructors</div>
+      <h3 class="for-card-title">Grow your student following</h3>
+      <ul class="for-card-list">
+        <li><span class="check"></span>Post your full class schedule</li>
+        <li><span class="check"></span>Share announcements & updates</li>
+        <li><span class="check"></span>Alert students of cancellations</li>
+        <li><span class="check"></span>Build your certified profile</li>
+        <li><span class="check"></span>Connect with multiple studios</li>
+      </ul>
+    </div>
+    <div class="for-card for-card-studio">
+      <div class="for-card-label">for studios</div>
+      <h3 class="for-card-title">Amplify your instructor roster</h3>
+      <ul class="for-card-list">
+        <li><span class="check"></span>Verified studio profile</li>
+        <li><span class="check"></span>Manage your instructor roster</li>
+        <li><span class="check"></span>Appear on the discovery map</li>
+        <li><span class="check"></span>Reach students directly</li>
+        <li><span class="check"></span>View your class schedule</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="section-eyebrow" style="text-align:center;">get started</div>
+  <h2 class="section-title" style="text-align:center;">Ready to find<br>your instructor?</h2>
+  <p class="section-subtitle" style="text-align:center;">Download Rue and follow the instructors you love — wherever they teach.</p>
+  <div class="cta-buttons">
+    <a href="https://apps.apple.com" class="btn-primary">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="var(--bone)"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+      download on App Store
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">rue</div>
+  <ul class="footer-links">
+    <li><a href="#how-it-works">how it works</a></li>
+    <li><a href="#features">features</a></li>
+    <li><a href="https://join-rue.com/privacy">privacy policy</a></li>
+    <li><a href="mailto:support@join-rue.com">support</a></li>
+  </ul>
+  <div class="footer-copy">© 2026 Rue. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
